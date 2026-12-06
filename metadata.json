@@ -1,0 +1,8 @@
+{
+  "name": "JawadDot55",
+  "description": "JawadDot55 contemporary clothing brand storefront and dropshipping link product upload platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

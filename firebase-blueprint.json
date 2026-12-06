@@ -1,0 +1,341 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Clothing product listed on the JawadDot55 storefront or imported from a dropshipping supplier link.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Product display title"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-safe product slug"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Hoodies", "Tees", "Outerwear", "Bottoms", "Accessories"],
+          "description": "Apparel category"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Editorial and fabric specification description"
+        },
+        "price": {
+          "type": "number",
+          "description": "Retail selling price in USD"
+        },
+        "costPrice": {
+          "type": "number",
+          "description": "Dropshipping supplier cost price in USD"
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 10,
+          "description": "ISO currency code"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Primary product photography URL or local asset path"
+        },
+        "supplierUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Original dropshipping supplier product URL"
+        },
+        "supplierDomain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Supplier hostname or studio origin"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "Unique product SKU"
+        },
+        "sizes": {
+          "type": "array",
+          "description": "Available garment sizes"
+        },
+        "colorway": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Primary garment colorway"
+        },
+        "stock": {
+          "type": "integer",
+          "description": "Available inventory units"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "draft"],
+          "description": "Storefront visibility status"
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Featured on hero/editorial showcase"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Creator Firebase Auth UID"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last updated timestamp"
+        }
+      },
+      "required": [
+        "title",
+        "slug",
+        "category",
+        "description",
+        "price",
+        "costPrice",
+        "currency",
+        "imageUrl",
+        "supplierUrl",
+        "supplierDomain",
+        "sku",
+        "sizes",
+        "colorway",
+        "stock",
+        "status",
+        "featured",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer apparel order with shipping details and fulfillment state.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^JD55-[A-Z0-9-]+$",
+          "description": "Human-readable JawadDot55 order number"
+        },
+        "buyerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Customer Firebase Auth UID"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Recipient full name"
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Recipient contact email"
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32,
+          "description": "Recipient phone number"
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300,
+          "description": "Delivery street address and city"
+        },
+        "postalCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "description": "Postal or ZIP code"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cod", "card_pending"],
+          "description": "Selected payment method"
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Items subtotal in USD"
+        },
+        "shippingFee": {
+          "type": "number",
+          "description": "Shipping fee in USD"
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Final order total in USD"
+        },
+        "itemCount": {
+          "type": "integer",
+          "description": "Total units ordered"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "sourcing", "shipped", "delivered", "cancelled"],
+          "description": "Fulfillment lifecycle status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last updated timestamp"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "buyerId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "shippingAddress",
+        "postalCode",
+        "paymentMethod",
+        "subtotal",
+        "shippingFee",
+        "totalAmount",
+        "itemCount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Individual garment line item inside an order subcollection.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Parent order document ID"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Referenced product ID"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Snapshot of product title"
+        },
+        "size": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "Selected garment size"
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Quantity ordered"
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "Unit retail price at checkout"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Snapshot of product image URL"
+        },
+        "supplierUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Supplier fulfillment reference link"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "orderId",
+        "productId",
+        "title",
+        "size",
+        "quantity",
+        "unitPrice",
+        "imageUrl",
+        "supplierUrl",
+        "createdAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit store administrator marker document.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Administrator email"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Grant timestamp"
+        }
+      },
+      "required": ["email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "JawadDot55 clothing catalog and dropshipped apparel listings."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing shipping PII, restricted to buyer and store admin."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items for an order, protected via Master Gate on parent order."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Store admin allowlist documents."
+    }
+  }
+}
